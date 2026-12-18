@@ -1,0 +1,6 @@
+# Local secrets for `pnpm dev` (git-ignored: only this example is committed).
+# Copy to .dev.vars and fill in real values. Production values are Wrangler
+# secrets — set with `pnpm wrangler secret put <NAME>`.
+AUTH_SECRET=generate-a-32+-byte-base64-string
+GOOGLE_CLIENT_ID=your-google-oauth-client-id
+GOOGLE_CLIENT_SECRET=your-google-oauth-client-secret

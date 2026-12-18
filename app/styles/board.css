@@ -1,0 +1,32 @@
+/* app/styles/board.css */
+.cg-board {
+  --cg-light-square: #f0d9b5;
+  --cg-dark-square: #b58863;
+  --cg-light-lastmove: #e5d08a;
+  --cg-dark-lastmove: #c4a46b;
+  --cg-light-check: #e04040;
+  --cg-dark-check: #c03030;
+  --cg-light-premove: #8ab58a;
+  --cg-dark-premove: #6aa46a;
+  --cg-light-selected: #9ac59a;
+  --cg-dark-selected: #7ab57a;
+  --cg-light-move: #f5f5a0;
+  --cg-dark-move: #d5d580;
+  --cg-coord-color: #666;
+  --cg-piece-font: 'Chess Alpha', 'Chess Merida', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  .cg-board {
+    --cg-light-square: #e8d4b9;
+    --cg-dark-square: #a38160;
+    --cg-light-lastmove: #d4c078;
+    --cg-dark-lastmove: #b2a058;
+    --cg-light-check: #f05050;
+    --cg-dark-check: #d04040;
+    --cg-coord-color: #aaa;
+  }
+}
+
+.cg-piece { transition: transform 0.1s ease; }
+.cg-piece.dragging { transform: scale(1.1); z-index: 10; }

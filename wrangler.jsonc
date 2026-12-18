@@ -1,0 +1,50 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "chess",
+	"compatibility_date": "2026-12-08",
+	"main": "./workers/app.ts",
+	"vars": {
+		"VALUE_FROM_CLOUDFLARE": "Hello from Cloudflare"
+	},
+	"observability": {
+		"enabled": false
+	},
+	"upload_source_maps": true,
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "CHESS_ROOM",
+				"class_name": "GameRoom"
+			},
+			{
+				"name": "MATCH_QUEUE",
+				"class_name": "MatchQueue"
+			}
+		]
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "chess-db-prod",
+			"database_id": "77f1f44d-4156-489c-8ce0-f6a193bb7730",
+			"remote": true
+		}
+	],
+	"exports": {
+		"GameRoom": {
+			"type": "durable-object",
+			"storage": "sqlite"
+		},
+		"MatchQueue": {
+			"type": "durable-object",
+			"storage": "sqlite"
+		}
+	}
+}

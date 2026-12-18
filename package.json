@@ -1,0 +1,43 @@
+{
+	"name": "chess",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "react-router build",
+		"dev": "react-router dev",
+		"typecheck": "wrangler types && react-router typegen && tsc -b",
+		"deploy": "pnpm run build && wrangler deploy",
+		"preview": "pnpm run build && vite preview",
+		"cf-typegen": "wrangler types",
+		"postinstall": "wrangler types",
+		"test": "vitest run",
+		"migrate:local": "wrangler d1 migrations apply chess-db-prod --local",
+		"migrate:remote": "wrangler d1 migrations apply chess-db-prod --remote"
+	},
+	"dependencies": {
+		"chess.js": "^1.0.0",
+		"chessground": "^8.0.0",
+		"isbot": "^5.1.36",
+		"qrcode": "^1.5.4",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"react-router": "^8.5.3",
+		"ws": "^8.16.0"
+	},
+	"devDependencies": {
+		"@cloudflare/vite-plugin": "^1.72.2",
+		"@cloudflare/workers-types": "^4.20240101.0",
+		"@react-router/dev": "^8.5.3",
+		"@tailwindcss/vite": "^4.2.2",
+		"@types/node": "^22",
+		"@types/qrcode": "^1.5.6",
+		"@types/react": "^19.3.0",
+		"@types/react-dom": "^19.3.0",
+		"@types/ws": "^8.5.10",
+		"tailwindcss": "^4.2.2",
+		"typescript": "^5.9.3",
+		"vite": "^8.0.3",
+		"vitest": "^1.0.0",
+		"wrangler": "^4.173.1"
+	}
+}
